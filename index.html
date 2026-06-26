@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deportes de Contacto — Subcomisión</title>
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface-2: #F0EFE9;
+    --border: #E2E0D8;
+    --border-strong: #C8C5BB;
+    --text-primary: #1A1916;
+    --text-secondary: #5C5A54;
+    --text-muted: #9B9890;
+    --accent: #C0392B;
+    --accent-bg: #FAF0EF;
+    --accent-border: #E8B4B0;
+    --accent-text: #8B1A12;
+    --green: #1A6B3A;
+    --green-bg: #EBF5EF;
+    --green-border: #A8D4B8;
+    --green-text: #104A27;
+    --amber: #9B6A00;
+    --amber-bg: #FEF7E8;
+    --amber-border: #E8CFA0;
+    --amber-text: #6B4800;
+    --blue: #1A4A8B;
+    --blue-bg: #EBF0F8;
+    --blue-border: #A8BCE0;
+    --blue-text: #0F2F5C;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --font: 'Helvetica Neue', Arial, sans-serif;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* ---- LAYOUT ---- */
+  .app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ---- HEADER ---- */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-back {
+    width: 32px; height: 32px;
+    border: none; background: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+  .header-back:hover { background: var(--surface-2); }
+  .header-back svg { width: 20px; height: 20px; }
+  .header-title { font-size: 16px; font-weight: 600; color: var(--text-primary); flex: 1; }
+  .header-badge {
+    font-size: 11px; padding: 3px 8px;
+    border-radius: 20px; font-weight: 500;
+  }
+  .badge-admin { background: var(--blue-bg); color: var(--blue-text); border: 0.5px solid var(--blue-border); }
+
+  /* ---- SCREENS ---- */
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; }
+  .scroll-area { flex: 1; overflow-y: auto; padding: 20px; }
+
+  /* ---- INICIO ---- */
+  .hero {
+    padding: 28px 20px 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    background: var(--accent-bg);
+    border: 0.5px solid var(--accent-border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 22px; font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .hero p {
+    font-size: 14px; color: var(--text-secondary);
+  }
+
+  .novedades-strip {
+    background: var(--blue-bg);
+    border-bottom: 1px solid var(--blue-border);
+    padding: 14px 20px;
+  }
+  .novedades-strip-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--blue-text);
+    margin-bottom: 8px;
+  }
+  .novedad-mini {
+    background: var(--surface);
+    border: 0.5px solid var(--blue-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+  .novedad-mini:last-child { margin-bottom: 0; }
+  .novedad-mini-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+  .novedad-mini-body { font-size: 12px; color: var(--text-secondary); }
+  .novedad-mini-date { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+  .role-grid { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    text-decoration: none; color: inherit;
+  }
+  .role-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  .role-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .role-icon svg { width: 22px; height: 22px; }
+  .role-icon.profe { background: var(--accent-bg); color: var(--accent); }
+  .role-icon.sub { background: var(--green-bg); color: var(--green); }
+  .role-text { flex: 1; }
+  .role-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .role-desc { font-size: 13px; color: var(--text-secondary); }
+  .role-arrow { color: var(--text-muted); }
+  .role-arrow svg { width: 18px; height: 18px; }
+
+  /* ---- TABS (profes) ---- */
+  .tab-bar {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 12px 14px;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-muted);
+    background: none; border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer; white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn:hover:not(.active) { color: var(--text-secondary); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ---- FORMULARIOS ---- */
+  .form-section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 14px; margin-top: 4px;
+  }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 500;
+    color: var(--text-secondary); margin-bottom: 5px;
+  }
+  .required { color: var(--accent); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-family: var(--font);
+    color: var(--text-primary);
+    transition: border-color 0.15s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.10);
+  }
+  .field textarea { height: 88px; resize: none; line-height: 1.5; }
+  .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239B9890' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; cursor: pointer; }
+  .field-hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+
+  .upload-zone {
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--surface-2);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .upload-zone:hover { border-color: var(--accent); background: var(--accent-bg); }
+  .upload-zone input { display: none; }
+  .upload-icon { margin-bottom: 6px; color: var(--text-muted); }
+  .upload-icon svg { width: 24px; height: 24px; }
+  .upload-text { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+  .upload-subtext { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .upload-preview { font-size: 12px; color: var(--green); margin-top: 6px; font-weight: 500; }
+
+  /* ---- BOTONES ---- */
+  .btn {
+    display: block; width: 100%;
+    padding: 13px 20px;
+    border-radius: var(--radius);
+    font-size: 15px; font-weight: 600;
+    border: none; cursor: pointer;
+    text-align: center;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { opacity: 0.9; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { opacity: 0.9; }
+  .btn-outline {
+    background: var(--surface); color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ---- TOAST ---- */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text-primary); color: #fff;
+    padding: 12px 20px; border-radius: var(--radius);
+    font-size: 14px; font-weight: 500;
+    z-index: 100; white-space: nowrap;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 90vw; white-space: normal; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--green); }
+  .toast.error { background: var(--accent); }
+
+  /* ---- LOGROS (feed) ---- */
+  .feed-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .feed-meta { font-size: 12px; color: var(--text-muted); }
+  .feed-body { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+  .feed-photo { margin-top: 10px; border-radius: var(--radius-sm); overflow: hidden; }
+  .feed-photo img { width: 100%; display: block; max-height: 200px; object-fit: cover; }
+
+  /* ---- BADGES ---- */
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 20px; white-space: nowrap;
+  }
+  .badge-pedido { background: var(--blue-bg); color: var(--blue-text); border: 0.5px solid var(--blue-border); }
+  .badge-queja  { background: var(--accent-bg); color: var(--accent-text); border: 0.5px solid var(--accent-border); }
+  .badge-logro  { background: var(--green-bg); color: var(--green-text); border: 0.5px solid var(--green-border); }
+  .badge-novedad{ background: var(--blue-bg); color: var(--blue-text); border: 0.5px solid var(--blue-border); }
+  .badge-gestion{ background: var(--green-bg); color: var(--green-text); border: 0.5px solid var(--green-border); }
+  .badge-pendiente { background: var(--amber-bg); color: var(--amber-text); border: 0.5px solid var(--amber-border); }
+  .badge-proceso   { background: var(--blue-bg); color: var(--blue-text); border: 0.5px solid var(--blue-border); }
+  .badge-resuelto  { background: var(--green-bg); color: var(--green-text); border: 0.5px solid var(--green-border); }
+
+  /* ---- PANEL ADMIN ---- */
+  .admin-tabs {
+    display: flex; gap: 6px; margin-bottom: 20px;
+    background: var(--surface-2); border-radius: var(--radius);
+    padding: 4px;
+  }
+  .admin-tab {
+    flex: 1; padding: 8px 6px;
+    font-size: 12px; font-weight: 500; text-align: center;
+    border-radius: var(--radius-sm); border: none;
+    cursor: pointer; background: none; color: var(--text-muted);
+    transition: all 0.15s;
+  }
+  .admin-tab.active { background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow); }
+
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+
+  .reporte-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .reporte-card:hover { border-color: var(--border-strong); }
+  .reporte-card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 6px; gap: 8px; }
+  .reporte-card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.3; flex: 1; }
+  .reporte-card-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .reporte-card-body { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .reporte-card-footer { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ---- LOGIN ---- */
+  .login-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+  }
+  .login-box h2 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .login-box p { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+
+  /* ---- ESTADOS VACÍOS ---- */
+  .empty-state {
+    text-align: center; padding: 40px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state svg { width: 40px; height: 40px; margin-bottom: 12px; opacity: 0.4; }
+  .empty-state p { font-size: 14px; }
+
+  /* ---- LOADING ---- */
+  .spinner {
+    display: inline-block; width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle; margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45); z-index: 50;
+    align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 16px 16px 0 0;
+    padding: 20px 20px 32px;
+    width: 100%; max-width: 480px;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .modal-handle { width: 36px; height: 4px; background: var(--border-strong); border-radius: 2px; margin: 0 auto 16px; }
+  .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .modal-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-body { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
+  .modal-close { float: right; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted); margin-top: -4px; }
+
+  /* Estado change dentro del modal */
+  .estado-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .estado-btn {
+    padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
+    font-size: 12px; font-weight: 500; cursor: pointer; background: var(--surface-2);
+    color: var(--text-secondary); transition: all 0.15s;
+  }
+  .estado-btn:hover { border-color: var(--border-strong); }
+  .estado-btn.sel-pendiente { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+  .estado-btn.sel-proceso   { background: var(--blue-bg);  color: var(--blue-text);  border-color: var(--blue-border);  }
+  .estado-btn.sel-resuelto  { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111110;
+      --surface: #1C1C1A;
+      --surface-2: #242422;
+      --border: #2E2E2B;
+      --border-strong: #3E3E3A;
+      --text-primary: #F0EFE9;
+      --text-secondary: #A8A69E;
+      --text-muted: #6E6C66;
+      --accent-bg: #2A1412;
+      --accent-border: #5C2820;
+      --accent-text: #F09088;
+      --green-bg: #0E2018;
+      --green-border: #1E4830;
+      --green-text: #6CC494;
+      --amber-bg: #1E1608;
+      --amber-border: #4A3410;
+      --amber-text: #D4A840;
+      --blue-bg: #0C1828;
+      --blue-border: #1A3460;
+      --blue-text: #7AA8E0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL DETALLE -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal-content">
+      <div class="modal-handle"></div>
+      <button class="modal-close" onclick="closeModalDirect()">×</button>
+      <div id="modal-inner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== PANTALLA: INICIO ===================== -->
+  <div class="screen active" id="screen-inicio">
+    <div class="hero">
+      <div class="hero-badge">Subcomisión de Deportes de Contacto</div>
+      <h1>Espacio de<br>comunicación</h1>
+      <p>Reportes, novedades y gestión del club</p>
+    </div>
+
+    <!-- Novedades públicas (cargadas desde Sheets) -->
+    <div class="novedades-strip" id="novedades-publicas">
+      <div class="novedades-strip-label">Novedades del club</div>
+      <div id="novedades-list">
+        <div class="novedad-mini">
+          <div class="novedad-mini-title" style="color:var(--text-muted);font-weight:400">Cargando novedades...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-grid">
+      <div class="role-card" onclick="goTo('screen-profe')">
+        <div class="role-icon profe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="role-text">
+          <div class="role-title">Soy profe / coordinador</div>
+          <div class="role-desc">Reportar pedidos, reclamos o logros</div>
+        </div>
+        <div class="role-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+      <div class="role-card" onclick="goTo('screen-login')">
+        <div class="role-icon sub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 6v6c0 5 3.5 9.3 8 10.5C16.5 21.3 20 17 20 12V6l-8-4z"/></svg>
+        </div>
+        <div class="role-text">
+          <div class="role-title">Soy de la subcomisión</div>
+          <div class="role-desc">Ver reportes y gestionar novedades</div>
+        </div>
+        <div class="role-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PANTALLA: PROFE ===================== -->
+  <div class="screen" id="screen-profe">
+    <div class="header">
+      <button class="header-back" onclick="goTo('screen-inicio')" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="header-title">Espacio de profes</div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('tab-pedido', this)">📋 Pedido</button>
+      <button class="tab-btn" onclick="switchTab('tab-queja', this)">🔔 Queja</button>
+      <button class="tab-btn" onclick="switchTab('tab-logro', this)">🏆 Logro</button>
+    </div>
+
+    <div class="scroll-area">
+
+      <!-- TAB: PEDIDO -->
+      <div class="tab-panel active" id="tab-pedido">
+        <p class="form-section-label">Nueva necesidad o pedido</p>
+        <form id="form-pedido" onsubmit="submitForm(event, 'pedido')">
+          <div class="field">
+            <label>Tu nombre completo <span class="required">*</span></label>
+            <input type="text" name="nombre" placeholder="Ej: Martín González" required>
+          </div>
+          <div class="field">
+            <label>Disciplina <span class="required">*</span></label>
+            <select name="disciplina" required>
+              <option value="">Elegí tu disciplina</option>
+              <option>Boxeo</option>
+              <option>Kickboxing</option>
+              <option>Judo</option>
+              <option>Taekwondo</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>¿Qué necesitás? <span class="required">*</span></label>
+            <textarea name="descripcion" placeholder="Describí el pedido con el mayor detalle posible. Ej: Faltan 4 pares de guantes talle M para sparring." required maxlength="400"></textarea>
+            <div class="field-hint">Sé concreto. Para urgencias que no pueden esperar, llamá directo.</div>
+          </div>
+          <div class="field">
+            <label>Urgencia</label>
+            <select name="urgencia">
+              <option>Sin urgencia — puede esperar</option>
+              <option>Moderada — dentro de la semana</option>
+              <option>Alta — necesario para el próximo entrenamiento</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Foto de evidencia (opcional)</label>
+            <div class="upload-zone" onclick="document.getElementById('foto-pedido').click()">
+              <input type="file" id="foto-pedido" accept="image/*" onchange="previewUpload(this, 'preview-pedido')">
+              <div class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div class="upload-text">Subir foto</div>
+              <div class="upload-subtext">Toca para elegir una imagen</div>
+              <div class="upload-preview" id="preview-pedido"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btn-pedido">Enviar pedido</button>
+        </form>
+      </div>
+
+      <!-- TAB: QUEJA -->
+      <div class="tab-panel" id="tab-queja">
+        <p class="form-section-label">Nueva queja o reclamo</p>
+        <form id="form-queja" onsubmit="submitForm(event, 'queja')">
+          <div class="field">
+            <label>Tu nombre completo <span class="required">*</span></label>
+            <input type="text" name="nombre" placeholder="Ej: Laura Pérez" required>
+          </div>
+          <div class="field">
+            <label>Disciplina <span class="required">*</span></label>
+            <select name="disciplina" required>
+              <option value="">Elegí tu disciplina</option>
+              <option>Boxeo</option>
+              <option>Kickboxing</option>
+              <option>Judo</option>
+              <option>Taekwondo</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Categoría del reclamo <span class="required">*</span></label>
+            <select name="categoria" required>
+              <option value="">Elegí una categoría</option>
+              <option>Infraestructura / espacio físico</option>
+              <option>Limpieza e higiene</option>
+              <option>Superposición de horarios</option>
+              <option>Convivencia entre disciplinas</option>
+              <option>Equipamiento dañado</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Describí el problema <span class="required">*</span></label>
+            <textarea name="descripcion" placeholder="¿Qué pasó? ¿Cuándo? ¿Cómo afecta a tu actividad?" required maxlength="400"></textarea>
+          </div>
+          <div class="field">
+            <label>¿Afecta a tus alumnos directamente?</label>
+            <select name="impacto">
+              <option>No directamente</option>
+              <option>Sí, afecta la calidad del entrenamiento</option>
+              <option>Sí, representa un riesgo de seguridad</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Foto de evidencia (opcional)</label>
+            <div class="upload-zone" onclick="document.getElementById('foto-queja').click()">
+              <input type="file" id="foto-queja" accept="image/*" onchange="previewUpload(this, 'preview-queja')">
+              <div class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div class="upload-text">Subir foto</div>
+              <div class="upload-subtext">Toca para elegir una imagen</div>
+              <div class="upload-preview" id="preview-queja"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btn-queja">Enviar reclamo</button>
+        </form>
+      </div>
+
+      <!-- TAB: LOGRO -->
+      <div class="tab-panel" id="tab-logro">
+        <!-- Feed de logros públicos -->
+        <p class="form-section-label">Lo que se está logrando</p>
+        <div id="feed-logros">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <p>Cargando logros...</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="form-section-label">Publicar un logro</p>
+        <form id="form-logro" onsubmit="submitForm(event, 'logro')">
+          <div class="field">
+            <label>Tu nombre completo <span class="required">*</span></label>
+            <input type="text" name="nombre" placeholder="Ej: Diego Ramos" required>
+          </div>
+          <div class="field">
+            <label>Disciplina <span class="required">*</span></label>
+            <select name="disciplina" required>
+              <option value="">Elegí tu disciplina</option>
+              <option>Boxeo</option>
+              <option>Kickboxing</option>
+              <option>Judo</option>
+              <option>Taekwondo</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Contanos el logro <span class="required">*</span></label>
+            <textarea name="descripcion" placeholder="Nuevos alumnos, resultados de torneos, hitos del grupo..." required maxlength="400"></textarea>
+          </div>
+          <div class="field">
+            <label>Foto del entrenamiento (opcional)</label>
+            <div class="upload-zone" onclick="document.getElementById('foto-logro').click()">
+              <input type="file" id="foto-logro" accept="image/*" onchange="previewUpload(this, 'preview-logro')">
+              <div class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div class="upload-text">Subir foto</div>
+              <div class="upload-subtext">Toca para elegir una imagen</div>
+              <div class="upload-preview" id="preview-logro"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-green" id="btn-logro">Publicar logro</button>
+        </form>
+      </div>
+
+    </div><!-- /scroll-area -->
+  </div><!-- /screen-profe -->
+
+  <!-- ===================== PANTALLA: LOGIN ADMIN ===================== -->
+  <div class="screen" id="screen-login">
+    <div class="header">
+      <button class="header-back" onclick="goTo('screen-inicio')" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="header-title">Acceso — Subcomisión</div>
+    </div>
+    <div class="scroll-area">
+      <div class="login-box">
+        <h2>Ingresá tu contraseña</h2>
+        <p>Área exclusiva para integrantes de la subcomisión</p>
+        <form onsubmit="loginAdmin(event)">
+          <div class="field">
+            <label>Contraseña</label>
+            <input type="password" id="admin-pass" placeholder="Contraseña del equipo" required>
+            <div class="field-hint">Consultá con el responsable del sistema si no la tenés.</div>
+          </div>
+          <button type="submit" class="btn btn-blue">Ingresar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PANTALLA: ADMIN ===================== -->
+  <div class="screen" id="screen-admin">
+    <div class="header">
+      <button class="header-back" onclick="goTo('screen-inicio')" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="header-title">Panel — Subcomisión</div>
+      <span class="header-badge badge-admin">Admin</span>
+    </div>
+
+    <div class="scroll-area">
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('admin-reportes', this)">Reportes</button>
+        <button class="admin-tab" onclick="switchAdminTab('admin-novedades', this)">Novedades</button>
+        <button class="admin-tab" onclick="switchAdminTab('admin-gestion', this)">Gestión</button>
+      </div>
+
+      <!-- PANEL: REPORTES -->
+      <div class="admin-panel active" id="admin-reportes">
+        <p class="form-section-label">Reportes de los profes</p>
+        <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+          <button class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:12px" onclick="filterReportes('todos')">Todos</button>
+          <button class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:12px" onclick="filterReportes('pedido')">Pedidos</button>
+          <button class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:12px" onclick="filterReportes('queja')">Quejas</button>
+          <button class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:12px" onclick="filterReportes('pendiente')">Pendientes</button>
+        </div>
+        <div id="lista-reportes">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <p>Cargando reportes...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: NOVEDADES -->
+      <div class="admin-panel" id="admin-novedades">
+        <p class="form-section-label">Publicar novedad general</p>
+        <form id="form-novedad" onsubmit="submitAdmin(event, 'novedad')">
+          <div class="field">
+            <label>Título <span class="required">*</span></label>
+            <input type="text" name="titulo" placeholder="Ej: Reunión mensual — martes 18/06" required>
+          </div>
+          <div class="field">
+            <label>Contenido <span class="required">*</span></label>
+            <textarea name="contenido" placeholder="Describí la novedad, fecha, lugar, o normativa." required maxlength="600"></textarea>
+          </div>
+          <button type="submit" class="btn btn-blue" id="btn-novedad">Publicar novedad</button>
+        </form>
+
+        <div class="divider"></div>
+        <p class="form-section-label">Novedades publicadas</p>
+        <div id="lista-novedades-admin">
+          <div class="empty-state">
+            <p>Cargando...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: GESTIÓN -->
+      <div class="admin-panel" id="admin-gestion">
+        <p class="form-section-label">Registrar avance de gestión</p>
+        <form id="form-gestion" onsubmit="submitAdmin(event, 'gestion')">
+          <div class="field">
+            <label>¿Qué se resolvió o avanzó? <span class="required">*</span></label>
+            <input type="text" name="titulo" placeholder="Ej: Guantes de Boxeo entregados" required>
+          </div>
+          <div class="field">
+            <label>Detalle</label>
+            <textarea name="detalle" placeholder="Explicá brevemente la resolución o el avance." maxlength="400"></textarea>
+          </div>
+          <div class="field">
+            <label>Disciplina relacionada</label>
+            <select name="disciplina">
+              <option value="">Todas / General</option>
+              <option>Boxeo</option>
+              <option>Kickboxing</option>
+              <option>Judo</option>
+              <option>Taekwondo</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-green" id="btn-gestion">Registrar avance</button>
+        </form>
+
+        <div class="divider"></div>
+        <p class="form-section-label">Avances registrados</p>
+        <div id="lista-gestion">
+          <div class="empty-state"><p>Cargando...</p></div>
+        </div>
+      </div>
+
+    </div><!-- /scroll-area -->
+  </div><!-- /screen-admin -->
+
+</div><!-- /app -->
+
+<script>
+// ============================================================
+// CONFIGURACIÓN — editá estas dos líneas después de deployar
+// ============================================================
+const APPS_SCRIPT_URL = 'TU_APPS_SCRIPT_URL_AQUI';
+const ADMIN_PASSWORD  = 'subcomision2025'; // Cambiá esta contraseña
+
+// ============================================================
+// NAVEGACIÓN
+// ============================================================
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  if (tabId === 'tab-logro') loadLogros();
+}
+
+function switchAdminTab(panelId, btn) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+  btn.classList.add('active');
+  if (panelId === 'admin-reportes') loadReportes();
+  if (panelId === 'admin-novedades') loadNovedasAdmin();
+  if (panelId === 'admin-gestion') loadGestion();
+}
+
+// ============================================================
+// LOGIN
+// ============================================================
+function loginAdmin(e) {
+  e.preventDefault();
+  const pass = document.getElementById('admin-pass').value;
+  if (pass === ADMIN_PASSWORD) {
+    goTo('screen-admin');
+    loadReportes();
+    document.getElementById('admin-pass').value = '';
+  } else {
+    showToast('Contraseña incorrecta', 'error');
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ============================================================
+// UPLOAD PREVIEW
+// ============================================================
+function previewUpload(input, previewId) {
+  const el = document.getElementById(previewId);
+  if (input.files && input.files[0]) {
+    el.textContent = '✓ ' + input.files[0].name;
+  }
+}
+
+// ============================================================
+// FECHA LEGIBLE
+// ============================================================
+function fechaLegible(isoStr) {
+  if (!isoStr) return '';
+  try {
+    const d = new Date(isoStr);
+    return d.toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' });
+  } catch { return isoStr; }
+}
+
+// ============================================================
+// CONVERTIR IMAGEN A BASE64
+// ============================================================
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ============================================================
+// ENVÍO DE FORMULARIOS (PROFES)
+// ============================================================
+async function submitForm(e, tipo) {
+  e.preventDefault();
+  const form = e.target;
+  const btnId = 'btn-' + tipo;
+  const btn = document.getElementById(btnId);
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Enviando...';
+
+  const data = { tipo };
+  new FormData(form).forEach((v, k) => data[k] = v);
+  data.fecha = new Date().toISOString();
+
+  // Imagen opcional
+  let fileInput;
+  if (tipo === 'pedido') fileInput = document.getElementById('foto-pedido');
+  if (tipo === 'queja')  fileInput = document.getElementById('foto-queja');
+  if (tipo === 'logro')  fileInput = document.getElementById('foto-logro');
+  if (fileInput && fileInput.files[0]) {
+    try { data.imagen = await fileToBase64(fileInput.files[0]); } catch {}
+  }
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (json.ok) {
+      showToast('¡Listo! Tu reporte fue enviado.', 'success');
+      form.reset();
+      ['preview-pedido','preview-queja','preview-logro'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '';
+      });
+      if (tipo === 'logro') loadLogros();
+    } else {
+      throw new Error(json.error || 'Error desconocido');
+    }
+  } catch (err) {
+    showToast('No se pudo enviar. Revisá tu conexión.', 'error');
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    const labels = { pedido: 'Enviar pedido', queja: 'Enviar reclamo', logro: 'Publicar logro' };
+    btn.textContent = labels[tipo];
+  }
+}
+
+// ============================================================
+// ENVÍO FORMULARIOS ADMIN
+// ============================================================
+async function submitAdmin(e, tipo) {
+  e.preventDefault();
+  const form = e.target;
+  const btnId = 'btn-' + tipo;
+  const btn = document.getElementById(btnId);
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Publicando...';
+
+  const data = { tipo, fecha: new Date().toISOString() };
+  new FormData(form).forEach((v, k) => data[k] = v);
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (json.ok) {
+      showToast('Publicado correctamente.', 'success');
+      form.reset();
+      if (tipo === 'novedad') loadNovedasAdmin();
+      if (tipo === 'gestion') loadGestion();
+    } else throw new Error();
+  } catch {
+    showToast('Error al publicar. Intentá de nuevo.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = tipo === 'novedad' ? 'Publicar novedad' : 'Registrar avance';
+  }
+}
+
+// ============================================================
+// CARGAR DATOS DESDE GOOGLE SHEETS
+// ============================================================
+async function fetchData(hoja) {
+  const url = APPS_SCRIPT_URL + '?hoja=' + hoja;
+  const res = await fetch(url);
+  const json = await res.json();
+  return json.data || [];
+}
+
+// Novedades públicas en inicio
+async function loadNovedasPublicas() {
+  const container = document.getElementById('novedades-list');
+  try {
+    const rows = await fetchData('novedades');
+    if (!rows.length) {
+      container.innerHTML = '<div class="novedad-mini"><div class="novedad-mini-title" style="color:var(--text-muted);font-weight:400">Sin novedades por el momento.</div></div>';
+      return;
+    }
+    container.innerHTML = rows.slice(0, 3).map(r => `
+      <div class="novedad-mini">
+        <div class="novedad-mini-title">${esc(r.titulo)}</div>
+        <div class="novedad-mini-body">${esc(r.contenido)}</div>
+        <div class="novedad-mini-date">${fechaLegible(r.fecha)}</div>
+      </div>`).join('');
+  } catch {
+    container.innerHTML = '<div class="novedad-mini"><div class="novedad-mini-body">No se pudieron cargar las novedades.</div></div>';
+  }
+}
+
+// Logros en feed público
+async function loadLogros() {
+  const container = document.getElementById('feed-logros');
+  container.innerHTML = '<div class="empty-state"><p>Cargando logros...</p></div>';
+  try {
+    const rows = await fetchData('logros');
+    if (!rows.length) {
+      container.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><p>Todavía no hay logros publicados. ¡Sé el primero!</p></div>';
+      return;
+    }
+    container.innerHTML = rows.map(r => `
+      <div class="feed-item">
+        <div class="feed-header">
+          <span class="badge badge-logro">🏆 ${esc(r.disciplina)}</span>
+          <span class="feed-meta">${fechaLegible(r.fecha)}</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">${esc(r.nombre)}</div>
+        <div class="feed-body">${esc(r.descripcion)}</div>
+        ${r.imagenUrl ? `<div class="feed-photo"><img src="${esc(r.imagenUrl)}" alt="Foto del logro" loading="lazy"></div>` : ''}
+      </div>`).join('');
+  } catch {
+    container.innerHTML = '<div class="empty-state"><p>No se pudieron cargar los logros.</p></div>';
+  }
+}
+
+// Reportes para admin
+let todosLosReportes = [];
+async function loadReportes() {
+  const container = document.getElementById('lista-reportes');
+  container.innerHTML = '<div class="empty-state"><p>Cargando reportes...</p></div>';
+  try {
+    const pedidos = (await fetchData('pedidos')).map(r => ({...r, tipo:'pedido'}));
+    const quejas  = (await fetchData('quejas')).map(r => ({...r, tipo:'queja'}));
+    todosLosReportes = [...pedidos, ...quejas].sort((a,b) => new Date(b.fecha) - new Date(a.fecha));
+    renderReportes(todosLosReportes);
+  } catch {
+    container.innerHTML = '<div class="empty-state"><p>Error al cargar reportes.</p></div>';
+  }
+}
+
+function renderReportes(rows) {
+  const container = document.getElementById('lista-reportes');
+  if (!rows.length) {
+    container.innerHTML = '<div class="empty-state"><p>No hay reportes con este filtro.</p></div>';
+    return;
+  }
+  container.innerHTML = rows.map((r, i) => `
+    <div class="reporte-card" onclick="openReporte(${todosLosReportes.indexOf(r)})">
+      <div class="reporte-card-header">
+        <div class="reporte-card-title">${esc(r.descripcion ? r.descripcion.slice(0,80) + (r.descripcion.length>80?'…':'') : '')}</div>
+        <span class="badge badge-${r.estado||'pendiente'}">${estadoLabel(r.estado)}</span>
+      </div>
+      <div class="reporte-card-meta">${esc(r.nombre)} · ${esc(r.disciplina)} · ${fechaLegible(r.fecha)}</div>
+      <div class="reporte-card-footer">
+        <span class="badge badge-${r.tipo}">${r.tipo === 'pedido' ? '📋 Pedido' : '🔔 Queja'}</span>
+        ${r.tipo==='pedido'&&r.urgencia ? `<span class="badge" style="background:var(--surface-2);color:var(--text-secondary)">${esc(r.urgencia)}</span>` : ''}
+        ${r.tipo==='queja'&&r.categoria ? `<span class="badge" style="background:var(--surface-2);color:var(--text-secondary)">${esc(r.categoria)}</span>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+function filterReportes(filtro) {
+  let rows = todosLosReportes;
+  if (filtro === 'pedido')    rows = rows.filter(r => r.tipo === 'pedido');
+  if (filtro === 'queja')     rows = rows.filter(r => r.tipo === 'queja');
+  if (filtro === 'pendiente') rows = rows.filter(r => !r.estado || r.estado === 'pendiente');
+  renderReportes(rows);
+}
+
+function estadoLabel(e) {
+  if (!e || e==='pendiente') return '🕐 Pendiente';
+  if (e==='proceso')  return '⚙️ En proceso';
+  if (e==='resuelto') return '✅ Resuelto';
+  return e;
+}
+
+// Novedades en admin
+async function loadNovedasAdmin() {
+  const container = document.getElementById('lista-novedades-admin');
+  try {
+    const rows = await fetchData('novedades');
+    if (!rows.length) { container.innerHTML = '<div class="empty-state"><p>Sin novedades publicadas.</p></div>'; return; }
+    container.innerHTML = rows.map(r => `
+      <div class="feed-item">
+        <div class="feed-header">
+          <span class="badge badge-novedad">📢 Novedad</span>
+          <span class="feed-meta">${fechaLegible(r.fecha)}</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">${esc(r.titulo)}</div>
+        <div class="feed-body">${esc(r.contenido)}</div>
+      </div>`).join('');
+  } catch { container.innerHTML = '<div class="empty-state"><p>Error al cargar.</p></div>'; }
+}
+
+// Gestión en admin
+async function loadGestion() {
+  const container = document.getElementById('lista-gestion');
+  try {
+    const rows = await fetchData('gestion');
+    if (!rows.length) { container.innerHTML = '<div class="empty-state"><p>Sin avances registrados.</p></div>'; return; }
+    container.innerHTML = rows.map(r => `
+      <div class="feed-item">
+        <div class="feed-header">
+          <span class="badge badge-gestion">✅ Resuelto</span>
+          <span class="feed-meta">${fechaLegible(r.fecha)}</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">${esc(r.titulo)}</div>
+        ${r.detalle ? `<div class="feed-body">${esc(r.detalle)}</div>` : ''}
+        ${r.disciplina ? `<div style="margin-top:6px"><span class="badge" style="background:var(--surface-2);color:var(--text-secondary)">${esc(r.disciplina)}</span></div>` : ''}
+      </div>`).join('');
+  } catch { container.innerHTML = '<div class="empty-state"><p>Error al cargar.</p></div>'; }
+}
+
+// ============================================================
+// MODAL DETALLE REPORTE
+// ============================================================
+let reporteActual = null;
+function openReporte(idx) {
+  const r = todosLosReportes[idx];
+  reporteActual = { ...r, idx };
+  const estado = r.estado || 'pendiente';
+
+  document.getElementById('modal-inner').innerHTML = `
+    <div style="margin-bottom:4px">
+      <span class="badge badge-${r.tipo}">${r.tipo==='pedido'?'📋 Pedido':'🔔 Queja'}</span>
+    </div>
+    <div class="modal-title" style="margin-top:10px">${esc(r.descripcion||'')}</div>
+    <div class="modal-meta">${esc(r.nombre)} · ${esc(r.disciplina)} · ${fechaLegible(r.fecha)}</div>
+    ${r.tipo==='pedido'&&r.urgencia?`<div style="margin-bottom:8px"><span class="badge badge-pendiente">${esc(r.urgencia)}</span></div>`:''}
+    ${r.tipo==='queja'&&r.categoria?`<div style="margin-bottom:8px"><span class="badge" style="background:var(--surface-2);color:var(--text-secondary)">${esc(r.categoria)}</span></div>`:''}
+    ${r.tipo==='queja'&&r.impacto?`<div class="modal-body">${esc(r.impacto)}</div>`:''}
+    ${r.imagenUrl?`<img src="${esc(r.imagenUrl)}" style="width:100%;border-radius:var(--radius-sm);margin-bottom:12px" alt="Foto" loading="lazy">`:''}
+    <div class="divider" style="margin:14px 0"></div>
+    <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px">Cambiar estado</div>
+    <div class="estado-row">
+      <button class="estado-btn ${estado==='pendiente'?'sel-pendiente':''}" onclick="setEstado('pendiente')">🕐 Pendiente</button>
+      <button class="estado-btn ${estado==='proceso'?'sel-proceso':''}"   onclick="setEstado('proceso')">⚙️ En proceso</button>
+      <button class="estado-btn ${estado==='resuelto'?'sel-resuelto':''}" onclick="setEstado('resuelto')">✅ Resuelto</button>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+async function setEstado(nuevoEstado) {
+  if (!reporteActual) return;
+  const data = {
+    tipo: 'actualizar_estado',
+    rowId: reporteActual.rowId,
+    hoja: reporteActual.tipo === 'pedido' ? 'pedidos' : 'quejas',
+    estado: nuevoEstado
+  };
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, { method:'POST', body: JSON.stringify(data) });
+    const json = await res.json();
+    if (json.ok) {
+      showToast('Estado actualizado.', 'success');
+      todosLosReportes[reporteActual.idx].estado = nuevoEstado;
+      closeModalDirect();
+      renderReportes(todosLosReportes);
+    } else throw new Error();
+  } catch {
+    showToast('No se pudo actualizar. Intentá de nuevo.', 'error');
+  }
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  reporteActual = null;
+}
+
+// ============================================================
+// ESCAPE HTML
+// ============================================================
+function esc(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadNovedasPublicas();
+</script>
+</body>
+</html>
